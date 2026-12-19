@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Name: Dana Alessa
+     Student ID: 2250030158 -->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Grades Entry Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        var maxMarks = { midterm: 20, lab: 25, project: 20, final: 35 };
+
+        function getGrade(total) {
+            if (total >= 95) return "A+";
+            else if (total >= 90) return "A";
+            else if (total >= 85) return "B+";
+            else if (total >= 80) return "B";
+            else if (total >= 75) return "C+";
+            else if (total >= 70) return "C";
+            else if (total >= 65) return "D+";
+            else if (total >= 60) return "D";
+            else return "F";
+        }
+
+        function calculateTotal() {
+            var total = 0;
+            for (var field in maxMarks) {
+                var value = parseFloat(document.getElementById(field).value);
+                if (!isNaN(value) && value >= 0 && value <= maxMarks[field]) {
+                    total += value;
+                }
+            }
+            document.getElementById("total").value = total;
+            document.getElementById("grade").value = getGrade(total);
+        }
+
+        function validateForm() {
+            var studentId = document.getElementById("studentId").value.trim();
+            if (!/^[0-9]{5}$/.test(studentId)) {
+                alert("Please..Enter a valid student Id (5 digit number)");
+                document.getElementById("studentId").focus();
+                return false;
+            }
+
+            var allZero = true;
+            for (var field in maxMarks) {
+                var input = document.getElementById(field);
+                var text = input.value.trim();
+                var value = Number(text);
+
+                if (text == "" || isNaN(value)) {
+                    alert("Please..Enter the student grades");
+                    input.focus();
+                    return false;
+                }
+                if (value < 0 || value > maxMarks[field]) {
+                    alert("Grade should be in the range from 0 - " + maxMarks[field]);
+                    input.value = 0;
+                    calculateTotal();
+                    input.focus();
+                    return false;
+                }
+                if (value != 0) {
+                    allZero = false;
+                }
+            }
+
+            if (allZero) {
+                alert("Please..Enter the student grades");
+                return false;
+            }
+
+            calculateTotal();
+            return true;
+        }
+
+        function clearForm() {
+            document.getElementById("studentId").value = "";
+            for (var field in maxMarks) {
+                document.getElementById(field).value = 0;
+            }
+            document.getElementById("total").value = 0;
+            document.getElementById("grade").value = "";
+        }
+    </script>
+</head>
+<body>
+    <h1>Grades Entry Form</h1>
+    <hr>
+    <form action="addGrade.php" method="post" onsubmit="return validateForm()">
+        <table>
+            <tr>
+                <td>Student Id:</td>
+                <td><input type="text" id="studentId" name="studentId"></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Mid Term:</td>
+                <td><input type="text" id="midterm" name="midterm" value="0" oninput="calculateTotal()"></td>
+                <td>/20</td>
+            </tr>
+            <tr>
+                <td>Lab:</td>
+                <td><input type="text" id="lab" name="lab" value="0" oninput="calculateTotal()"></td>
+                <td>/25</td>
+            </tr>
+            <tr>
+                <td>project:</td>
+                <td><input type="text" id="project" name="project" value="0" oninput="calculateTotal()"></td>
+                <td>/20</td>
+            </tr>
+            <tr>
+                <td>Final:</td>
+                <td><input type="text" id="final" name="final" value="0" oninput="calculateTotal()"></td>
+                <td>/35</td>
+            </tr>
+            <tr>
+                <td colspan="3"><b>Results</b></td>
+            </tr>
+            <tr>
+                <td>Total:</td>
+                <td><input type="text" id="total" name="total" value="0" readonly></td>
+                <td>/100</td>
+            </tr>
+            <tr>
+                <td>Grade:</td>
+                <td><input type="text" id="grade" name="grade" readonly></td>
+                <td></td>
+            </tr>
+        </table>
+        <br>
+        <input type="submit" value="store in database">
+        <button type="button" onclick="clearForm()">Clear</button>
+    </form>
+</body>
+</html>

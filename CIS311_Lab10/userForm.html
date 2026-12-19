@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Name: Dana Alessa
+     Student ID: 2250030158 -->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 1: Validating Data</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var postcode = document.getElementById("postcode").value.trim();
+            var errors = [];
+
+            if (name == "") {
+                errors.push("Please enter your name.");
+            } else if (!/^[A-Za-z ]+$/.test(name)) {
+                errors.push("name should be alphabets only.");
+            }
+
+            if (email == "") {
+                errors.push("Please enter your Email address.");
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errors.push("Please enter a valid Email address.");
+            }
+
+            if (postcode == "") {
+                errors.push("Please enter your Post code.");
+            } else if (!/^[0-9]{5}$/.test(postcode)) {
+                errors.push("postcode is composed of 5 numbers.");
+            }
+
+            document.getElementById("messages").innerHTML = errors.join("<br>");
+            return errors.length == 0;
+        }
+
+        function confirmReset() {
+            var answer = confirm("Are you sure you want to reset?");
+            if (answer) {
+                document.getElementById("messages").innerHTML = "";
+            }
+            return answer;
+        }
+    </script>
+</head>
+<body>
+    <form action="checkUser.php" method="post" onsubmit="return validateForm()" onreset="return confirmReset()">
+        <div class="row">
+            Name: <input type="text" id="name" name="name" placeholder="Enter name">
+        </div>
+        <div class="row">
+            E-mail: <input type="text" id="email" name="email" placeholder="Enter e-mail address">
+        </div>
+        <div class="row">
+            Postcode: <input type="text" id="postcode" name="postcode" placeholder="Enter Postcode">
+        </div>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+    </form>
+    <div id="messages"></div>
+</body>
+</html>

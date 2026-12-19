@@ -1,0 +1,36 @@
+/* Name: Dana Alessa
+   Student ID: 2250030158 */
+body {
+    font-family: "Times New Roman", serif;
+    font-size: 20px;
+    margin: 30px;
+}
+.row {
+    margin-bottom: 18px;
+}
+input[type="text"] {
+    font-size: 18px;
+    padding: 3px;
+    width: 250px;
+}
+button, input[type="submit"], input[type="reset"] {
+    font-size: 18px;
+}
+#messages {
+    background-color: yellow;
+    margin-top: 15px;
+    width: fit-content;
+}
+.msg-box {
+    border: 1px solid black;
+    padding: 10px 15px;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 24px;
+}
+table td {
+    padding: 3px 4px;
+}
+h1 {
+    text-align: center;
+}
